@@ -1,0 +1,10 @@
+<odoo>
+    <record id="action_sales_dashboard" model="ir.actions.client">
+        <field name="name">Sales Dashboard</field>
+        <field name="tag">dashboard</field>
+    </record>
+
+    <menuitem name="Sales Dashboard" id="root_menu_sales_dashboard" sequence="10">
+        <menuitem name="Dashboard" id="menu_sale_dashboard" sequence="10" action="action_sales_dashboard"/>
+    </menuitem>
+</odoo>

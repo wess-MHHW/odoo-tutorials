@@ -1,0 +1,34 @@
+<templates>
+    <t t-name="owl_component_communication.child_component" owl="1">
+        
+        <t t-slot="header"/>
+
+        <p>
+            <t t-esc="props.title"/>
+        </p>
+
+        <h1>
+            Counter: <t t-out="props.counter"/>
+        </h1>
+
+        <ol>
+            <t t-foreach="props.list" t-as="item" t-key="item_index">
+                <li t-out="item"/>
+            </t>
+        </ol>
+
+        <div class="field">
+            <input class="input form-input" t-ref="input"/>
+            <button class="btn btn-primary" t-on-click="focus">
+                FOCUS
+            </button>
+        </div>
+
+        <p>
+            <t t-out="env.data"/>
+        </p>
+
+        <t t-slot="footer"/>
+
+    </t>
+</templates>

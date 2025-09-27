@@ -1,0 +1,29 @@
+<templates>
+    <t t-name="owl_component_communication.parent_component" owl="1">
+
+        <p>OWL Component Communication</p>
+
+        <button 
+            t-on-dblclick="onClick" 
+            t-on-click="increment" 
+            class="btn btn-primary"
+        >
+            CLICK
+        </button>
+
+        <ChildComponent 
+            title="'Child Component'" 
+            list="['odoo', 'owl', 'qweb']" 
+            counter="state.counter"
+        >
+            <t t-set-slot="header">
+                <p>Header Content</p>
+            </t>
+
+            <t t-set-slot="footer">
+                <p>Footer Content</p>
+            </t>
+        </ChildComponent>
+
+    </t>
+</templates>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates>
+    <t t-name="project_insights.project_insights_dashboard">
+        <div class="o_control_panel h-100">
+            <div class="container-fluid py-4">
+
+                <div class="row g-4">
+
+                    <div class="col-12 col-md-3">
+                        <div class="card shadow-sm text-center h-100 border-0" role="button" t-on-click="onClick">
+                            <div class="card-body d-flex flex-column justify-content-center align-items-center">
+                                <img src="/odoo-dashboard/static/src/images/search-img.png"
+                                     class="mb-3"
+                                     style="width: 50px; height: 50px" 
+                                     alt="Projects"/>
+                                <h2 class="fw-bold mb-1 text-dark">
+                                    <t t-esc="state.projects_count"/>
+                                </h2>
+                                <p class="text-muted mb-0">Total Projects</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-md-9">
+                        <div class="row g-4">
+
+                            <div class="col-12 col-md-6">
+                                <div class="card shadow-sm h-100 border-0">
+                                    <div class="card-body">
+                                        <h5 class="card-title text-center fw-semibold mb-3">
+                                            Doughnut Chart
+                                        </h5>
+                                        <canvas t-ref="doughnut" height="250"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-12 col-md-6">
+                                <div class="card shadow-sm h-100 border-0">
+                                    <div class="card-body">
+                                        <h5 class="card-title text-center fw-semibold mb-3">
+                                          Pie Chart
+                                        </h5>
+                                        <canvas t-ref="pie" height="250"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </t>
+</templates>

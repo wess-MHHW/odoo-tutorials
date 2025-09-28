@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="project_insights_dashboard_action_client" model="ir.actions.client">
+        <field name="name">Project Insights</field>
+        <field name="tag">project_insights_dashboard</field>
+    </record>
+
+    <menuitem id="project_insights_dashboard" name="Project Insights" parent="project.menu_main_pm" sequence="1" action="project_insights_dashboard_action_client"></menuitem>
+</odoo>

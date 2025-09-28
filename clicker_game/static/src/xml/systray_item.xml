@@ -1,0 +1,11 @@
+<templates>
+  <t t-name="clicker_game.systray_item" owl="1">
+    <div class="class-1">
+      <div t-ref="element" class="text-light class-1 cursor-pointer padding-inline-10">
+        <span class="fw-bold">Clicks:</span>
+        <ClickerValue clicks="state.clicks"/>
+      </div>
+      <span class="cursor-pointer text-light padding-inline-10" t-on-click="onClick">Open</span>
+    </div>
+  </t>
+</templates>

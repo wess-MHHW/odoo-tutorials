@@ -1,0 +1,53 @@
+<templates>
+    <t t-name="clicker_game.clicker_action" owl="1">
+        <div class="container">
+            <div class="info">
+                <div class="class-2">
+                    <div t-ref="element" class="class-1 cursor-pointer">
+                        <span class="fw-bold">Clicks:</span>
+                        <ClickerValue clicks="state.clicks"/>
+                    </div>
+                    <span class="cursor-pointer btn btn-primary" t-on-click="onClick" role="button">
+            Increment
+                    </span>
+                </div>
+            </div>
+
+            <div class="bonus">
+                <h2>Boosters</h2>
+                <t t-foreach="MILESTONES" t-as="milestone" t-key="milestone.level">
+
+                    <div class="offer class-3">
+                        <div>
+                            <t t-if="milestone.level === 1">
+                                <t t-out="state.clickBots" />
+                                x ClickBots (<t t-out="CLICK_BOT_POWER" />
+ clicks / <t t-out="AUTO_CLICK_INTERVAL_MS" />
+ seconds)
+                        </t>
+                        <t t-if="milestone.level === 2">
+                            <t t-out="state.bigBots" />
+                                x ClickBots (<t t-out="BIG_BOT_POWER" />
+ clicks / <t t-out="AUTO_CLICK_INTERVAL_MS" />
+ seconds)
+                    </t>
+                    <t t-if="milestone.level === 3">
+                    x <t t-out="state.multiplier" />
+                    </t>
+                </div>
+                <button type="button" class="btn btn-primary" t-att-disabled="state.level &lt; milestone.level or state.clicks &lt; PURCHASE_ITEMS[milestone.level].cost" t-on-click="() => servizio.purchase(milestone.level)">    Buy
+                    <t t-if="milestone.level === 1">ClickBot</t>
+                    <t t-if="milestone.level === 2">BigBot</t>
+                    <t t-if="milestone.level === 3">Multiplier</t>
+    (
+                    <t t-out="PURCHASE_ITEMS[milestone.level].cost" />
+    clicks)
+                </button>
+            </div>
+        </t>
+    </div>
+
+
+</div>
+</t>
+</templates>

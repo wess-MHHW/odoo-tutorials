@@ -1,0 +1,7 @@
+<templates>
+    <t t-name="clicker_game.clicker_value" owl="1">
+        <span t-att-data-tooltip="props.clicks">
+            <t t-esc="humanReadableClicks"/>
+        </span>
+    </t>
+</templates>
